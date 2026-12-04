@@ -1,0 +1,104 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Budget";
+    var cur = Model.Current;
+    var key = cur.Key;
+}
+
+<main>
+    <div class="top">
+        <h1>@cur.Label</h1>
+        @if (Model.Months.Count > 1)
+        {
+            <form method="post" asp-page-handler="DeleteMonth" asp-route-m="@key"
+                onsubmit="return confirm('Delete @cur.Label and everything in it?')">
+                <button class="del">Delete month</button>
+            </form>
+        }
+    </div>
+
+    <div class="sum">
+        <div>
+            <span class="lbl">Current money</span>
+            <form method="post" asp-page-handler="Money" asp-route-m="@key">
+                <input name="money" type="number" step="0.01" inputmode="decimal" placeholder="0.00"
+                       value="@(cur.Money == 0 ? "" : cur.Money.ToString("0.##"))"
+                       onchange="this.form.submit()" aria-label="Current money" />
+            </form>
+        </div>
+        <div>
+            <span class="lbl">Total spend</span>
+            <b>@Model.Spent.ToString("N2")</b>
+        </div>
+        <div class="left">
+            <span class="lbl">Money left</span>
+            <b class="@(Model.Left < 0 ? "neg" : "")">@Model.Left.ToString("N2")</b>
+        </div>
+    </div>
+
+    @foreach (var cat in cur.Categories.OrderBy(x => x.Id))
+    {
+        <section class="cat">
+            <div class="ch">
+                <h2>@cat.Name</h2>
+                <form method="post" asp-page-handler="DeleteCategory" asp-route-m="@key"
+                      onsubmit="return confirm('Delete this category and its items?')">
+                    <input type="hidden" name="id" value="@cat.Id" />
+                    <button class="x" title="Delete category">&times;</button>
+                </form>
+            </div>
+
+            @foreach (var item in cat.Items.OrderBy(x => x.Id))
+            {
+                <div class="it">
+                    <span>@item.Name</span>
+                    <b>@item.Amount.ToString("N2")</b>
+                    <form method="post" asp-page-handler="DeleteItem" asp-route-m="@key">
+                        <input type="hidden" name="id" value="@item.Id" />
+                        <button class="x" title="Remove item">&times;</button>
+                    </form>
+                </div>
+            }
+
+            <form method="post" asp-page-handler="AddItem" asp-route-m="@key" class="add">
+                <input type="hidden" name="categoryId" value="@cat.Id" />
+                <input class="n" name="name" placeholder="Item" maxlength="40" required />
+                <input class="a" name="amount" type="number" step="0.01" min="0.01" inputmode="decimal" placeholder="0.00" required />
+                <button>Add</button>
+            </form>
+
+            <div class="tot"><span>Total</span><span>@cat.Total.ToString("N2")</span></div>
+        </section>
+    }
+
+    <form method="post" asp-page-handler="AddCategory" asp-route-m="@key" class="newcat">
+        <input name="name" placeholder="New category" maxlength="30" required />
+        <button>Add</button>
+    </form>
+    <details class="dev">
+        <summary>About</summary>
+        <div class="dev-card">
+            <div class="avatar">MA</div>
+            <div class="who">
+                <strong>Moh'd Al-raffy Macaindig</strong>
+                <span>Developer</span>
+            </div>
+            <div class="links">
+                <a href="mailto:macaindig.ma@gmail.com">Email</a>
+                <a href="https://github.com/raffydotnet" target="_blank" rel="noopener">GitHub</a>
+            </div>
+            <span class="ver">Budget Manager v1.3</span>
+        </div>
+    </details>
+</main>
+
+<nav>
+    @foreach (var mo in Model.Months)
+    {
+        <a asp-page="/Index" asp-route-m="@mo.Key" class="@(mo.Id == cur.Id ? "on" : "")">@mo.ShortLabel</a>
+    }
+    <form method="post" asp-page-handler="AddMonth" asp-route-m="@key">
+        <button class="plus" title="Add next month">+</button>
+    </form>
+</nav>
