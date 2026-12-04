@@ -42,6 +42,8 @@ The difference is where your data lives:
 
 Use the ASP.NET version if you want your data kept in a file you control. Use the static version if you just want something online that works without a server.
 
+The ASP.NET version has no login. If you host it publicly, everyone who visits shares the same budget.
+
 ## Project layout
 
 ```
@@ -61,6 +63,10 @@ BudgetManagerApp/
 - ASP.NET Core Razor Pages
 - Entity Framework Core with SQLite
 - Plain CSS, no frameworks
+
+## License
+
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
 
 ## Author
 
