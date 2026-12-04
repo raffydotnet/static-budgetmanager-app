@@ -47,12 +47,12 @@ Use the ASP.NET version if you want your data kept in a file you control. Use th
 BudgetManagerApp/
 ├── Data/Budget.cs              Models and database setup
 ├── Pages/
-│   ├── Index.cshtml            The page
 │   ├── Index.cshtml.cs         Page logic (add, delete, months)
 │   └── Shared/_Layout.cshtml   Page wrapper
 ├── wwwroot/css/site.css        Styles
 ├── Program.cs                  App startup
 └── budget.db                   Created on first run (not in git)
+└── Index.cshtml                The static page
 ```
 
 ## Built with
