@@ -36,7 +36,8 @@ The difference is where your data lives:
 |---|---|---|
 | Runs on | Your computer or a .NET host | Any static host |
 | Data saved in | `budget.db` (SQLite) | Your browser (local storage) |
-| Works across devices | Only if you host it | No, each browser has its own copy |
+| Who sees the data | Everyone who opens the site (no login) | Only you, on that browser |
+| Same data on phone and laptop | Yes, if hosted | No, each browser has its own copy |
 | Data lost when | You delete `budget.db` | You clear site data or use a private window |
 
 Use the ASP.NET version if you want your data kept in a file you control. Use the static version if you just want something online that works without a server.
