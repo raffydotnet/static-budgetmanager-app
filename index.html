@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Budget Manager</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💰%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#fafaf9;--card:#fff;--text:#1c1917;--muted:#78716c;--line:#e7e5e4;--accent:#1c1917;--onaccent:#fafaf9;--bad:#b91c1c;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0c0a09;--card:#1c1917;--text:#fafaf9;--muted:#a8a29e;--line:#292524;--accent:#fafaf9;--onaccent:#0c0a09;--bad:#f87171}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:520px;margin:0 auto;padding:28px 18px 120px}
+form{margin:0}
+.lbl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+h1{font-size:15px;font-weight:600;margin:0}
+.del{border:0;background:none;color:var(--muted);font:inherit;font-size:13px;cursor:pointer;padding:4px 0}
+.del:hover{color:var(--bad)}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:24px}
+.sum>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+.sum b,.sum input{display:block;width:100%;font:inherit;font-size:18px;font-weight:600;border:0;background:none;color:var(--text);padding:0;margin-top:2px}
+.sum input{border-bottom:1px dashed var(--muted)}
+.sum input:focus{outline:none;border-bottom-color:var(--text)}
+.sum .left{background:var(--accent);border-color:var(--accent)}
+.sum .left .lbl{color:var(--onaccent);opacity:.7}
+.sum .left b{color:var(--onaccent)}
+.sum .left b.neg{color:#f87171}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.ch{display:flex;justify-content:space-between;align-items:center}
+.ch h2{margin:0;font-size:15px;font-weight:600}
+.x{border:0;background:none;color:var(--muted);font-size:18px;line-height:1;cursor:pointer;padding:4px 8px}
+.it{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
+.it span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.it b{font-weight:500}
+.add{display:flex;gap:6px;margin:12px 0}
+.add input{min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text);font:inherit;font-size:15px}
+.add .n{flex:1}.add .a{width:92px}
+.add button{border:0;border-radius:9px;background:var(--accent);color:var(--onaccent);font:inherit;font-weight:600;padding:0 14px;cursor:pointer}
+.tot{display:flex;justify-content:space-between;font-weight:600;padding-top:10px;border-top:2px solid var(--text)}
+.newcat{display:flex;gap:6px}
+.newcat input{flex:1;min-width:0;padding:11px 12px;border:1px dashed var(--muted);border-radius:12px;background:none;color:var(--text);font:inherit}
+.newcat button{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);font:inherit;padding:0 16px;cursor:pointer}
+.dev{margin-top:32px;text-align:center;font-size:13px;color:var(--muted)}
+.dev summary{cursor:pointer;list-style:none;padding:6px 0;letter-spacing:.08em;text-transform:uppercase;font-size:11px}
+.dev summary::-webkit-details-marker{display:none}
+.dev summary::after{content:" +"}
+.dev[open] summary::after{content:" \2212"}
+.dev-card{display:flex;flex-direction:column;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 16px;margin-top:8px}
+.avatar{width:44px;height:44px;border-radius:50%;background:var(--accent);color:var(--onaccent);display:grid;place-items:center;font-weight:600;font-size:15px}
+.who{display:flex;flex-direction:column;line-height:1.3}
+.who strong{color:var(--text);font-size:15px}
+.links{display:flex;gap:8px}
+.links a{padding:6px 14px;border:1px solid var(--line);border-radius:999px;color:var(--text);text-decoration:none}
+.links a:hover{background:var(--accent);color:var(--onaccent);border-color:var(--accent)}
+.ver{font-size:11px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--card);border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));display:flex;gap:6px;overflow-x:auto}
+nav button{flex:0 0 auto;min-width:72px;padding:9px 14px;border:0;border-radius:10px;background:none;color:var(--muted);font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}
+nav button.on{background:var(--accent);color:var(--onaccent);font-weight:600}
+nav .plus{margin-left:auto;min-width:44px;border:1px dashed var(--muted)}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><h1 id="title"></h1><button class="del" id="delm">Delete month</button></div>
+  <div class="sum">
+    <div><span class="lbl">Current money</span><input id="money" type="number" step="0.01" inputmode="decimal" placeholder="0.00" aria-label="Current money"></div>
+    <div><span class="lbl">Total spend</span><b id="spent">0.00</b></div>
+    <div class="left"><span class="lbl">Money left</span><b id="left">0.00</b></div>
+  </div>
+  <div id="cats"></div>
+  <form class="newcat" id="nc"><input id="ncn" placeholder="New category" maxlength="30" required><button>Add</button></form>
+  <details class="dev">
+    <summary>About</summary>
+    <div class="dev-card">
+      <div class="avatar">MA</div>
+      <div class="who"><strong>Moh’d Al-raffy Macaindig</strong><span>Developer</span></div>
+      <div class="links">
+        <a href="mailto:macaindig.ma@gmail.com">Email</a>
+        <a href="https://github.com/raffydotnet" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <span class="ver">Budget Manager v1.3</span>
+    </div>
+  </details>
+</main>
+<nav id="nav"></nav>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const mk=(key,names,money)=>({key,money:money||0,cats:names.map(n=>({id:uid(),name:n,items:[]}))});
+let data=null,active=null;
+try{const s=localStorage.getItem('budget-v3');if(s)data=JSON.parse(s)}catch(e){}
+if(!data||!data.months||!data.months.length){
+  const d=new Date(),k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+  data={months:[mk(k,['Personal','Debt','Cards','Bills'])]};
+}
+active=data.months[data.months.length-1].key;
+const save=()=>{try{localStorage.setItem('budget-v3',JSON.stringify(data))}catch(e){}};
+const cur=()=>data.months.find(m=>m.key===active);
+const sumCat=c=>c.items.reduce((s,i)=>s+i.amt,0);
+const spent=m=>m.cats.reduce((s,c)=>s+sumCat(c),0);
+const label=(k,long)=>{const[y,mo]=k.split('-');return new Date(+y,+mo-1,1).toLocaleDateString(undefined,{month:long?'long':'short',year:long?'numeric':'2-digit'})};
+function h(tag,props,...kids){const e=document.createElement(tag);for(const k in props||{}){if(k==='class')e.className=props[k];else if(k==='onclick'||k==='onsubmit')e[k]=props[k];else e.setAttribute(k,props[k])}kids.flat().forEach(c=>e.append(c));return e}
+function summary(){
+  const m=cur(),s=spent(m),l=m.money-s;
+  $('spent').textContent=fmt(s);$('left').textContent=fmt(l);
+  $('left').className=l<0?'neg':'';
+}
+function render(){
+  const m=cur();
+  $('title').textContent=label(m.key,true);
+  $('delm').style.display=data.months.length>1?'':'none';
+  if(document.activeElement!==$('money'))$('money').value=m.money||'';
+  summary();
+  const box=$('cats');box.innerHTML='';
+  m.cats.forEach(c=>{
+    const n=h('input',{class:'n',placeholder:'Item',maxlength:'40',required:''});
+    const a=h('input',{class:'a',type:'number',step:'0.01',min:'0.01',inputmode:'decimal',placeholder:'0.00',required:''});
+    const form=h('form',{class:'add',onsubmit:e=>{
+      e.preventDefault();const v=parseFloat(a.value);if(!(v>0)||!n.value.trim())return;
+      c.items.push({id:uid(),name:n.value.trim(),amt:v});save();render();
+    }},n,a,h('button',{},'Add'));
+    const del=h('button',{class:'x',title:'Delete category',onclick:()=>{
+      if(confirm('Delete this category and its items?')){m.cats=m.cats.filter(x=>x.id!==c.id);save();render()}
+    }},'×');
+    const items=c.items.map(i=>h('div',{class:'it'},h('span',{},i.name),h('b',{},fmt(i.amt)),
+      h('button',{class:'x',title:'Remove item',onclick:()=>{c.items=c.items.filter(x=>x.id!==i.id);save();render()}},'×')));
+    box.append(h('section',{class:'cat'},h('div',{class:'ch'},h('h2',{},c.name),del),items,form,
+      h('div',{class:'tot'},h('span',{},'Total'),h('span',{},fmt(sumCat(c))))));
+  });
+  const nav=$('nav');nav.innerHTML='';
+  data.months.forEach(x=>nav.append(h('button',{class:x.key===active?'on':'',onclick:()=>{active=x.key;render();scrollTo(0,0)}},label(x.key))));
+  nav.append(h('button',{class:'plus',title:'Add next month',onclick:addMonth},'+'));
+  const on=nav.querySelector('.on');if(on)on.scrollIntoView({inline:'nearest',block:'nearest'});
+}
+function addMonth(){
+  const last=data.months[data.months.length-1],[y,mo]=last.key.split('-').map(Number);
+  const d=new Date(y,mo,1),k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+  data.months.push(mk(k,last.cats.map(c=>c.name),Math.max(last.money-spent(last),0)));
+  active=k;save();render();scrollTo(0,0);
+}
+$('delm').onclick=()=>{
+  if(data.months.length<2)return;
+  if(!confirm('Delete '+label(active,true)+' and everything in it?'))return;
+  const i=data.months.findIndex(m=>m.key===active);
+  data.months.splice(i,1);
+  active=data.months[Math.max(i-1,0)].key;
+  save();render();
+};
+$('money').oninput=e=>{cur().money=parseFloat(e.target.value)||0;save();summary()};
+$('nc').onsubmit=e=>{
+  e.preventDefault();const v=$('ncn').value.trim();if(!v)return;
+  cur().cats.push({id:uid(),name:v,items:[]});$('ncn').value='';save();render();
+};
+render();
+</script>
+</body>
+</html>
