@@ -128,3 +128,6 @@ D:\myProjects\BudgetManagerApp\bin\Debug\net10.0\runtimes\win-x86\native\e_sqlit
 D:\myProjects\BudgetManagerApp\obj\Debug\net10.0\BudgetManagerApp.csproj.AssemblyReference.cache
 D:\myProjects\BudgetManagerApp\obj\Debug\net10.0\compressed\q4z19ab321-{0}-nh343sfd9o-nh343sfd9o.gz
 D:\myProjects\BudgetManagerApp\obj\Debug\net10.0\BudgetMa.AA8D442C.Up2Date
+D:\myProjects\BudgetManagerApp\obj\Debug\net10.0\BudgetManagerApp.sourcelink.json
+D:\myProjects\BudgetManagerApp\obj\Debug\net10.0\compressed\q4z19ab321-{0}-vz7mnfgw2y-vz7mnfgw2y.gz
+D:\myProjects\BudgetManagerApp\obj\Debug\net10.0\compressed\z273xifgm4-{0}-s0sq1mg1jp-s0sq1mg1jp.gz

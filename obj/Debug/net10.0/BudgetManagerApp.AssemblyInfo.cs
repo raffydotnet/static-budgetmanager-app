@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BudgetManagerApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+831fba1fa933ff8468249b725da86e76dd4264bc")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8a187f8cef64bb9bc20dc36dd3ccc6461a46e586")]
 [assembly: System.Reflection.AssemblyProductAttribute("BudgetManagerApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BudgetManagerApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
